@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which English Level Are You? | RK TeachHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --blue: #2e6be6;
+    --blue-light: #e8f0fd;
+    --yellow: #ffd600;
+    --yellow-light: #fffbe6;
+    --red: #e63946;
+    --green: #2dc653;
+    --green-light: #e6f9ec;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --orange: #f97316;
+    --orange-light: #fff7ed;
+    --bg: #f5f7ff;
+    --white: #ffffff;
+    --text: #1a2744;
+    --muted: #6b7a99;
+    --border: #dde3f0;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 1rem;
+  }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .brand {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-light);
+    border-radius: 20px;
+    padding: 5px 14px;
+    margin-bottom: 1rem;
+  }
+
+  .main-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(26px, 6vw, 36px);
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: .6rem;
+  }
+
+  .main-title span {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin: 1.5rem 0 .4rem;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), #5b9bf8);
+    border-radius: 4px;
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: .5rem;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background .3s;
+  }
+
+  .dot.done { background: var(--blue); }
+  .dot.active { background: var(--yellow); transform: scale(1.3); }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem 1.5rem;
+    margin-bottom: 1rem;
+    animation: slideIn .3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-tag {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+
+  .q-tag.knowledge { background: var(--blue-light); color: var(--blue); }
+  .q-tag.lifestyle { background: var(--yellow-light); color: #92700a; }
+
+  .q-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .85rem 1.1rem;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    transition: all .15s ease;
+  }
+
+  .opt:hover:not(:disabled) {
+    background: var(--white);
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateX(3px);
+  }
+
+  .opt .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+
+  .opt:hover:not(:disabled) .opt-letter {
+    background: var(--blue);
+    color: white;
+  }
+
+  .opt.selected { background: var(--blue-light); border-color: var(--blue); color: var(--navy); }
+  .opt.selected .opt-letter { background: var(--blue); color: white; }
+
+  .opt.correct { background: var(--green-light); border-color: var(--green); color: #166534; }
+  .opt.correct .opt-letter { background: var(--green); color: white; }
+
+  .opt.wrong { background: #fee2e2; border-color: var(--red); color: #991b1b; }
+  .opt.wrong .opt-letter { background: var(--red); color: white; }
+
+  .opt:disabled { cursor: default; transform: none; }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .75rem;
+  }
+
+  .btn-next {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: white;
+    background: var(--navy);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: .75rem 1.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    transition: all .15s;
+  }
+
+  .btn-next:hover:not(:disabled) {
+    background: var(--blue);
+    transform: translateY(-1px);
+  }
+
+  .btn-next:disabled {
+    background: var(--border);
+    color: var(--muted);
+    cursor: default;
+    transform: none;
+  }
+
+  .btn-next .arrow { font-size: 18px; transition: transform .15s; }
+  .btn-next:hover:not(:disabled) .arrow { transform: translateX(3px); }
+
+  /* RESULT */
+  .result-wrap { animation: slideIn .4s ease; }
+
+  .result-hero {
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+  }
+
+  .level-badge {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 1rem;
+  }
+
+  .level-emoji {
+    font-size: 56px;
+    display: block;
+    margin-bottom: .75rem;
+    line-height: 1;
+  }
+
+  .level-name {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: .4rem;
+  }
+
+  .level-sub {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .score-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  .score-item { text-align: center; }
+  .score-num {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+  }
+  .score-lab { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+
+  .result-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .tip-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .tip-header {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .6rem;
+  }
+
+  .tip-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .tip-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  .tip-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+  .btn-restart {
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--navy);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .85rem;
+    cursor: pointer;
+    transition: all .15s;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-restart:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: white;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .footer strong { color: var(--blue); }
+
+  @media (max-width: 480px) {
+    .q-card { padding: 1.25rem 1rem; }
+    .result-hero { padding: 1.75rem 1.25rem; }
+    .score-row { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="header">
+    <div class="brand">RK TeachHub</div>
+    <h1 class="main-title">Which <span>English level</span><br>are you?</h1>
+    <p class="subtitle">10 questions - mix of knowledge & real life.<br>Takes about 3 minutes. No registration needed.</p>
+  </div>
+
+  <div id="quiz-area"></div>
+
+  <div class="footer">Powered by <strong>RK TeachHub</strong> &mdash; Level Up Your Life with English</div>
+</div>
+
+<script>
+const questions = [
+  {
+    type: "knowledge",
+    q: "Choose the correct sentence:",
+    opts: ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."],
+    correct: 2, points: 2
+  },
+  {
+    type: "lifestyle",
+    q: "When you play an online game and someone types in English - what do you do?",
+    opts: ["I close the chat immediately", "I try to read but don't respond", "I read and sometimes write back", "I chat freely without thinking about it"],
+    correct: null, points: [0, 1, 2, 3]
+  },
+  {
+    type: "knowledge",
+    q: "What does 'it's not my cup of tea' mean?",
+    opts: ["I prefer coffee", "I don't like something", "I'm not thirsty", "I lost my cup"],
+    correct: 1, points: 2
+  },
+  {
+    type: "lifestyle",
+    q: "You find an interesting YouTube video but it's in English with no subtitles. You:",
+    opts: ["Skip it completely", "Put on Polish subtitles", "Try to watch - catch most of it", "Watch it easily, no problem"],
+    correct: null, points: [0, 1, 2, 3]
+  },
+  {
+    type: "knowledge",
+    q: "Fill in the gap: 'I ___ to London twice in my life.'",
+    opts: ["went", "have been", "was", "did go"],
+    correct: 1, points: 2
+  },
+  {
+    type: "lifestyle",
+    q: "When you see an English meme online - what happens?",
+    opts: ["I don't get it and scroll past", "I kind of get it after re-reading", "I get it and sometimes share it", "I get it instantly and laugh right away"],
+    correct: null, points: [0, 1, 2, 3]
+  },
+  {
+    type: "knowledge",
+    q: "Which word means 'very tired'?",
+    opts: ["exhausted", "bored", "confused", "nervous"],
+    correct: 0, points: 2
+  },
+  {
+    type: "lifestyle",
+    q: "Imagine you're on a trip abroad and need to ask for directions. You:",
+    opts: ["Panic and use Google Translate for everything", "Manage basic phrases but it's stressful", "Communicate without much trouble", "Chat easily and maybe even joke around"],
+    correct: null, points: [0, 1, 2, 3]
+  },
+  {
+    type: "knowledge",
+    q: "What is the opposite of 'optimistic'?",
+    opts: ["realistic", "pessimistic", "energetic", "fantastic"],
+    correct: 1, points: 2
+  },
+  {
+    type: "lifestyle",
+    q: "Have you ever written something in English outside of school (chat, comment, post, email)?",
+    opts: ["Never", "Once or twice, with a translator's help", "Yes, a few times on my own", "Yes, regularly - it's completely normal for me"],
+    correct: null, points: [0, 1, 2, 3]
+  }
+];
+
+const levels = [
+  {
+    num: 1, label: "Level 1", name: "Meme Explorer",
+    emoji: "😄",
+    badgeBg: "#dbeafe", badgeColor: "#1d4ed8",
+    nameBg: "#1d4ed8",
+    scoreBg: "#eff6ff",
+    desc: "You're just starting your English adventure - and that's totally fine! You recognise some words and can get the gist of simple content. The world of memes is waiting for you.",
+    tip: "Start with things you love - watch short YouTube videos about your hobbies, try Duolingo for 5 minutes a day. Small steps, big results."
+  },
+  {
+    num: 2, label: "Level 2", name: "Subtitle Surfer",
+    emoji: "🎬",
+    badgeBg: "#fef3c7", badgeColor: "#92400e",
+    nameBg: "#d97706",
+    scoreBg: "#fffbeb",
+    desc: "You've got the basics and you're building confidence. Subtitles are your friend right now - and that's smart. You're absorbing more than you realise.",
+    tip: "Try switching from Polish to English subtitles for your favourite shows. Your brain will thank you in a month."
+  },
+  {
+    num: 3, label: "Level 3", name: "Gaming Communicator",
+    emoji: "🎮",
+    badgeBg: "#dcfce7", badgeColor: "#166534",
+    nameBg: "#16a34a",
+    scoreBg: "#f0fdf4",
+    desc: "You handle English in real situations - games, videos, memes. You might hesitate sometimes, but you get things done. You're past beginner territory.",
+    tip: "Start writing in English - even short comments or gaming chats. Output (speaking/writing) is where the real growth happens."
+  },
+  {
+    num: 4, label: "Level 4", name: "Confident Traveller",
+    emoji: "✈️",
+    badgeBg: "#ccfbf1", badgeColor: "#134e4a",
+    nameBg: "#0d9488",
+    scoreBg: "#f0fdfa",
+    desc: "You can navigate the real world in English. Conversations, directions, shops, hotels - no problem. People understand you and you understand them. Nice work.",
+    tip: "Push into more complex topics - podcasts, news, debates. Try to express your opinions in English, not just facts."
+  },
+  {
+    num: 5, label: "Level 5", name: "Global Connector",
+    emoji: "🌍",
+    badgeBg: "#ede9fe", badgeColor: "#4c1d95",
+    nameBg: "#7c3aed",
+    scoreBg: "#faf5ff",
+    desc: "You connect with people worldwide without thinking much about the language. English feels natural to you in most situations. You're in the top group.",
+    tip: "Focus on nuance - idioms, humour, cultural references. Read books or long articles in English. Aim for effortlessness."
+  },
+  {
+    num: 6, label: "Level 6", name: "Passion Unlocked",
+    emoji: "🚀",
+    badgeBg: "#fee2e2", badgeColor: "#991b1b",
+    nameBg: "#dc2626",
+    scoreBg: "#fff1f2",
+    desc: "English is no longer a subject for you - it's a tool you use freely. You think in English, and the language opens every door you walk towards.",
+    tip: "You're ready for advanced challenges - creative writing, public speaking, professional English, or even teaching others."
+  }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+let current = 0, score = 0, answered = false;
+
+function getLevel(s) {
+  if (s <= 4) return levels[0];
+  if (s <= 9) return levels[1];
+  if (s <= 14) return levels[2];
+  if (s <= 19) return levels[3];
+  if (s <= 23) return levels[4];
+  return levels[5];
+}
+
+function getDots() {
+  return questions.map((_, i) => {
+    let cls = i < current ? 'dot done' : i === current ? 'dot active' : 'dot';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+}
+
+function render() {
+  const area = document.getElementById('quiz-area');
+  if (current >= questions.length) { showResult(area); return; }
+  const q = questions[current];
+  const pct = Math.round((current / questions.length) * 100);
+  answered = false;
+
+  area.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-meta">
+        <span>${current + 1} / ${questions.length}</span>
+        <div class="progress-dots">${getDots()}</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <span class="q-tag ${q.type}">${q.type === 'knowledge' ? '📚 Knowledge check' : '🌟 Real life situation'}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts">
+        ${q.opts.map((o, i) => `
+          <button class="opt" onclick="pick(${i})" id="opt${i}">
+            <span class="opt-letter">${LETTERS[i]}</span>
+            ${o}
+          </button>`).join('')}
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-next" id="nextBtn" onclick="next()" disabled>
+        ${current < questions.length - 1 ? 'Next question' : 'See my result'} <span class="arrow">→</span>
+      </button>
+    </div>
+  `;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(o => o.disabled = true);
+
+  if (q.correct !== null) {
+    if (i === q.correct) {
+      opts[i].classList.add('correct');
+      score += q.points;
+    } else {
+      opts[i].classList.add('wrong');
+      opts[q.correct].classList.add('correct');
+    }
+  } else {
+    opts[i].classList.add('selected');
+    score += q.points[i];
+  }
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function next() { current++; render(); }
+
+function showResult(area) {
+  const maxScore = 25;
+  const lv = getLevel(score);
+  const pct = Math.round((score / maxScore) * 100);
+
+  area.innerHTML = `
+    <div class="result-wrap">
+      <div class="result-hero">
+        <div class="level-badge" style="background:${lv.badgeBg};color:${lv.badgeColor}">${lv.label}</div>
+        <span class="level-emoji">${lv.emoji}</span>
+        <div class="level-name" style="color:${lv.nameBg}">${lv.name}</div>
+        <div class="level-sub">Your English profile</div>
+        <div class="score-row">
+          <div class="score-item">
+            <div class="score-num" style="color:${lv.nameBg}">${score}/${maxScore}</div>
+            <div class="score-lab">points</div>
+          </div>
+          <div class="score-item">
+            <div class="score-num" style="color:${lv.nameBg}">${pct}%</div>
+            <div class="score-lab">score</div>
+          </div>
+        </div>
+        <p class="result-desc">${lv.desc}</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-header">
+          <div class="tip-icon">💡</div>
+          <div class="tip-title">Your next step</div>
+        </div>
+        <div class="tip-text">${lv.tip}</div>
+      </div>
+      <button class="btn-restart" onclick="restart()">↺ Try again</button>
+    </div>
+  `;
+}
+
+function restart() { current = 0; score = 0; render(); }
+render();
+</script>
+</body>
+</html>
